@@ -1,0 +1,44 @@
+@use "azure-devops-ui/Core/_platformCommon.scss" as *;
+@use "../styles/markdown.scss";
+
+// Ensure the root element fills the iframe
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.support-view-container {
+  padding: $spacing-16 $spacing-20;
+  color: $primary-text;
+  font-size: $fontSizeM;
+  line-height: 1.6;
+
+  .support-view-content {
+    max-width: 900px;
+  }
+}
+
+.support-view-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: $secondary-text;
+}
+
+.support-view-error {
+  padding: 60px 40px;
+  text-align: center;
+  color: $secondary-text;
+
+  p:first-child {
+    color: $status-error-text;
+    font-size: $fontSizeML;
+    font-weight: $fontWeightSemiBold;
+    margin-bottom: 8px;
+  }
+}

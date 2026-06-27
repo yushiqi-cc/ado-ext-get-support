@@ -1,0 +1,87 @@
+{
+  "manifestVersion": 1,
+  "id": "get-support",
+  "name": "Get Support",
+  "description": "A free, open-source extension that provides a centralized organization-level help & support hub for all project members",
+  "publisher": "yushiqi-test",
+  "version": "0.0.4",
+  "categories": ["Azure Boards", "Azure Repos", "Azure Pipelines"],
+  "tags": ["support", "help", "documentation", "markdown", "hub"],
+  "screenshots": [
+    { "path": "static/images/intro-01.png" },
+    { "path": "static/images/intro-02.png" }
+  ],
+  "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
+  "icons": {
+    "default": "static/images/icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "overview.md"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/yushiqi-cc/ado-ext-get-support"
+  },
+  "links": {
+    "repository": {
+      "uri": "https://github.com/yushiqi-cc/ado-ext-get-support"
+    },
+    "issues": {
+      "uri": "https://github.com/yushiqi-cc/ado-ext-get-support/issues"
+    },
+    "license": {
+      "uri": "https://github.com/yushiqi-cc/ado-ext-get-support/blob/main/LICENSE"
+    },
+    "support": {
+      "uri": "https://github.com/yushiqi-cc/ado-ext-get-support/issues"
+    }
+  },
+  "scopes": ["vso.extension.data"],
+  "dependencies": {
+    "VSS.ExtensionData": "ms.vss-features.extension-data-service"
+  },
+  "contributions": [
+    {
+      "id": "support-hub-group",
+      "type": "ms.vss-web.hub-group",
+      "targets": ["ms.vss-web.project-hub-groups-collection"],
+      "properties": {
+        "name": "Get Support",
+        "order": 100,
+        "icon": "static/images/icon.png"
+      }
+    },
+    {
+      "id": "support-view-hub",
+      "type": "ms.vss-web.hub",
+      "targets": [".support-hub-group"],
+      "properties": {
+        "name": "Info",
+        "order": 10,
+        "uri": "supportView.html",
+        "icon": "static/images/icon.png"
+      }
+    },
+    {
+      "id": "support-admin-hub",
+      "type": "ms.vss-web.hub",
+      "targets": ["ms.vss-web.collection-admin-hub-group"],
+      "properties": {
+        "name": "Get Support",
+        "order": 10,
+        "uri": "supportAdmin.html",
+        "icon": "static/images/icon.png"
+      }
+    }
+  ],
+  "files": [
+    { "path": "dist", "addressable": true },
+    { "path": "static/images", "addressable": true },
+    { "path": "supportView.html", "addressable": true },
+    { "path": "supportAdmin.html", "addressable": true },
+    { "path": "overview.md", "addressable": true },
+    { "path": "LICENSE", "addressable": true }
+  ]
+}

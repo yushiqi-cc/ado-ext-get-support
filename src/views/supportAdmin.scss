@@ -1,0 +1,160 @@
+@use "azure-devops-ui/Core/_platformCommon.scss" as *;
+@use "../styles/markdown.scss";
+
+// Ensure the root fills the entire iframe with no gaps
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.admin-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: $neutral-2;
+}
+
+// Custom status bar (replaces Fluent UI MessageBar)
+.admin-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-8 $spacing-16;
+  margin: 0;
+  font-size: $fontSizeM;
+  flex-shrink: 0;
+
+  &--success {
+    background: $status-success-background;
+    color: $status-success-foreground;
+    border-bottom: 1px solid rgba($status-success-foreground, 0.15);
+  }
+
+  &--error {
+    background: $status-error-background;
+    color: $status-error-foreground;
+    border-bottom: 1px solid rgba($status-error-foreground, 0.15);
+  }
+
+  &--warning {
+    background: $status-warning-background;
+    color: $status-warning-foreground;
+    border-bottom: 1px solid rgba($status-warning-foreground, 0.15);
+  }
+
+  &--info {
+    background: $communication-tint-40;
+    color: $communication-foreground;
+    border-bottom: 1px solid rgba($communication-foreground, 0.15);
+  }
+
+  &__text {
+    flex: 1;
+  }
+
+  &__dismiss {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 2px;
+    color: inherit;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.admin-split-view {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  .admin-editor-pane,
+  .admin-preview-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: $neutral-0;
+    border-right: 1px solid $neutral-8;
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  .pane-label {
+    padding: 6px 16px;
+    background: $neutral-2;
+    font-size: 12px;
+    font-weight: $fontWeightSemiBold;
+    color: $secondary-text;
+    border-bottom: 1px solid $neutral-8;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .preview-content {
+    padding: $spacing-20 $spacing-20;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .markdown-editor {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: $spacing-16;
+    border: none;
+    resize: none;
+    font-family: $fontFamilyMonospace;
+    font-size: 13px;
+    line-height: 1.65;
+    outline: none;
+    background: $neutral-2;
+    color: $primary-text;
+    tab-size: 2;
+
+    &::placeholder {
+      color: $disabled-text;
+    }
+
+    &:focus {
+      background: $neutral-0;
+    }
+  }
+}
+
+.admin-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+// Responsive: stack vertically on narrow screens
+@media (max-width: 768px) {
+  .admin-split-view {
+    flex-direction: column;
+
+    .admin-editor-pane,
+    .admin-preview-pane {
+      border-right: none;
+      border-bottom: 1px solid $neutral-8;
+    }
+  }
+}
