@@ -93,7 +93,7 @@ const SupportAdmin: React.FC = () => {
             important: true,
             isPrimary: true,
             disabled: !hasChanges || saving,
-            onActivate: () => { handleSave(); },
+            onActivate: () => { void handleSave(); },
           },
           {
             id: "docs",

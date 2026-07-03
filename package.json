@@ -2,6 +2,25 @@
   "name": "get-support-extension",
   "version": "1.0.0",
   "description": "A free, open-source Azure DevOps extension providing a centralized organization-level help & support hub",
+  "author": "yushiqi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yushiqi-cc/ado-ext-get-support"
+  },
+  "bugs": {
+    "url": "https://github.com/yushiqi-cc/ado-ext-get-support/issues"
+  },
+  "homepage": "https://github.com/yushiqi-cc/ado-ext-get-support#readme",
+  "keywords": [
+    "azure-devops",
+    "extension",
+    "support",
+    "help",
+    "documentation",
+    "markdown",
+    "ado"
+  ],
   "scripts": {
     "build": "webpack --config webpack.config.js",
     "build:dev": "webpack --config webpack.config.js --mode development",

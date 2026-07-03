@@ -15,7 +15,7 @@ Thank you for your interest in contributing! This document outlines the process 
 ```bash
 # Fork and clone the repository
 git clone https://github.com/yushiqi-cc/ado-ext-get-support.git
-cd get-support
+cd ado-ext-get-support
 
 # Install dependencies
 npm install

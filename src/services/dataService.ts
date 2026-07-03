@@ -53,12 +53,20 @@ export class SupportDataService {
     }
   }
 
-  public async getContent(): Promise<string> {
+  private async ensureInitialized(): Promise<IExtensionDataManager> {
     if (!this.dataManager) {
       await this.initialize();
     }
+    if (!this.dataManager) {
+      throw new Error("Failed to initialize data manager");
+    }
+    return this.dataManager;
+  }
+
+  public async getContent(): Promise<string> {
     try {
-      const value = await this.dataManager!.getValue<string>(STORAGE_KEY);
+      const dataManager = await this.ensureInitialized();
+      const value = await dataManager.getValue<string>(STORAGE_KEY);
       return value ?? DEFAULT_CONTENT;
     } catch (error) {
       console.warn("SupportDataService getContent failed, returning default:", error);
@@ -67,14 +75,12 @@ export class SupportDataService {
   }
 
   public async setContent(content: string): Promise<void> {
-    if (!this.dataManager) {
-      await this.initialize();
-    }
     if (!content.trim()) {
       throw new Error("Content cannot be empty");
     }
     try {
-      await this.dataManager!.setValue(STORAGE_KEY, content);
+      const dataManager = await this.ensureInitialized();
+      await dataManager.setValue(STORAGE_KEY, content);
     } catch (error) {
       console.error("SupportDataService setContent failed:", error);
       throw error instanceof Error ? error : new Error("Failed to save");
